@@ -8,3 +8,4 @@ media/
 staticfiles/
 *.zip
 .pytest_cache/
+models_onnx/

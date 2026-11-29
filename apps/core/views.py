@@ -108,6 +108,7 @@ def model_info(request):
         "image_model": s.HF_IMAGE_MODEL,
         "audio_model": s.HF_AUDIO_MODEL,
         "backend": s.DETECTION_BACKEND,
+        "engine": __import__("services.inference", fromlist=["backend_status"]).backend_status(),
         "fake_threshold": s.DETECTION_FAKE_THRESHOLD,
         "real_threshold": s.DETECTION_REAL_THRESHOLD,
     }

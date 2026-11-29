@@ -146,7 +146,8 @@ SPECTACULAR_SETTINGS = {
 }
 
 # ---------------- DEEPGUARD AI configuration ----------------
-DETECTION_BACKEND = os.environ.get("DETECTION_BACKEND", "hf_api")  # "hf_api" or "local"
+DETECTION_BACKEND = os.environ.get("DETECTION_BACKEND", "onnx_local")  # "onnx_local", "local" (torch), or "hf_api" (HF paid)
+ONNX_MODELS_DIR = os.environ.get("ONNX_MODELS_DIR", str(BASE_DIR / "models_onnx"))
 HF_API_TOKEN = os.environ.get("HF_API_TOKEN", "")
 HF_IMAGE_MODEL = os.environ.get("HF_IMAGE_MODEL", "dima806/deepfake_vs_real_image_detection")
 HF_AUDIO_MODEL = os.environ.get("HF_AUDIO_MODEL", "MelodyMachine/Deepfake-audio-detection-V2")

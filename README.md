@@ -56,27 +56,56 @@ Django 5, DRF, drf-spectacular, PyTorch/transformers (local backend), OpenCV,
 reportlab, Bootstrap 5 + Chart.js, Docker, Nginx/Gunicorn-ready, optional
 Celery/Redis/PostgreSQL via docker-compose.
 
-## Quick start (local, light - API inference backend)
+## What actually works, and what does not
+
+Written plainly, because a demo that overstates itself is worse than no demo.
+
+| Capability | Local Windows install | Free public demo | Notes |
+|---|---|---|---|
+| Image deepfake detection | Yes, real ViT weights | Yes | int8 ONNX on the demo, full precision on your PC |
+| Audio deepfake detection | Yes, real wav2vec2 weights | Depends on the host's disk | 122 MB model; some free hosts cannot hold it |
+| Grad-CAM / heatmap explanation | Yes | Image only | needs torch, so local only |
+| Video analysis (frame sampling) | Yes | No | needs OpenCV decode + many frames; too slow for 100 CPU-s/day hosts |
+| Text-to-image generation (labelled AI-generated) | Yes (free Pollinations API) | Yes | labelled as AI-generated in the UI and in the file metadata |
+| Text-to-video generation | **No** | **No** | no free provider exists; the UI says so instead of faking it |
+| C2PA / Content Credentials signing | **No** | **No** | requires a CA-issued signing certificate; not implemented |
+| Real face-swap / synthetic video detection | **No** | **No** | no suitable open model bundled |
+| PDF forensic report (Arabic + English) | Yes | Yes | reportlab, Arabic reshaping |
+| REST API + Swagger | Yes | Yes | /api/docs/ |
+
+Everything the platform reports comes from a real pretrained model. When the
+model cannot answer, the platform returns an explicit **inconclusive** verdict
+rather than inventing a number.
+
+## Quick start on Windows (one command per line)
+
+Full step-by-step with screenshots-free detail: see `WINDOWS_SETUP.md`.
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+py -3.11 -m venv .venv
+.venv\Scripts\activate
 pip install -r requirements.txt
-cp .env.example .env      # add HF_API_TOKEN (free at huggingface.co/settings/tokens)
+copy .env.example .env
+python scripts\download_models.py
 python manage.py migrate
 python manage.py runserver
 ```
 
-Open http://127.0.0.1:8000 - the site runs in English; the navbar button switches to العربية.
+Then open http://127.0.0.1:8000 and switch the language with the navbar button.
 
-## Local with on-device models (needs ~2 GB RAM)
+## Switching detection backends
 
-```bash
-pip install -r requirements-local.txt
-# in .env: DETECTION_BACKEND=local
-python manage.py runserver
-```
+`DETECTION_BACKEND` in `.env` picks the engine:
 
-The first analysis downloads the model weights from Hugging Face.
+* `onnx_local` (default) - int8 ONNX models on CPU, no torch, ~700 ms per image.
+  Models come from `scripts/download_models.py` into `models_onnx/`.
+* `local` - full-precision torch + transformers (`pip install -r requirements-local.txt`).
+  Slower to install, adds Grad-CAM and video frame sampling.
+* `hf_api` - Hugging Face hosted inference. Requires a paid HF plan since 2025;
+  kept in the code for completeness.
+
+The footer of every page shows which engine is live and whether image and
+audio models are actually installed in that deployment.
 
 ## Full stack with Docker (PostgreSQL + Redis + Celery)
 

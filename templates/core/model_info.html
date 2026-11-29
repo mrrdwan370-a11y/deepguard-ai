@@ -8,7 +8,12 @@
   <table class="table">
     <tr><th>{% trans "Image model" %}</th><td><code>{{ image_model }}</code></td></tr>
     <tr><th>{% trans "Audio model" %}</th><td><code>{{ audio_model }}</code></td></tr>
-    <tr><th>{% trans "Inference backend" %}</th><td><code>{{ backend }}</code></td></tr>
+    <tr><th>{% trans "Inference backend" %}</th><td><code>{{ backend }}</code> &middot; {{ engine.label }}</td></tr>
+    <tr><th>{% trans "Runs in this deployment" %}</th><td>
+      {% trans "Image" %}: {% if engine.image_ready %}<span class="text-success">{% trans "available" %}</span>{% else %}<span class="text-danger">{% trans "not installed" %}</span>{% endif %}
+      &middot; {% trans "Audio" %}: {% if engine.audio_ready %}<span class="text-success">{% trans "available" %}</span>{% else %}<span class="text-danger">{% trans "not installed" %}</span>{% endif %}
+      {% if engine.note %}<div class="small text-secondary mt-1">{{ engine.note }}</div>{% endif %}
+    </td></tr>
     <tr><th>{% trans "Fake threshold" %}</th><td>{{ fake_threshold }}</td></tr>
     <tr><th>{% trans "Real threshold" %}</th><td>{{ real_threshold }}</td></tr>
   </table>
@@ -16,6 +21,8 @@
   <ul class="dg-muted">
     <li>{% trans "Image detector: ViT-base fine-tuned for deepfake-vs-real; F1 0.9927 on its own 76k-image test split. The author warns of concept drift on newer generators." %}</li>
     <li>{% trans "Audio detector: wav2vec2 fine-tuned for synthetic speech; 99.73% accuracy on its own evaluation set." %}</li>
+    <li>{% trans "The onnx_local backend runs int8-quantized ONNX exports of these same two checkpoints. Quantization keeps the answers within about one point of the full-precision model on our test files; it is a size/speed trade, not a different model." %}</li>
+    <li>{% trans "Known limits: the image detector was trained on older generator families and can label a modern diffusion portrait as real. Treat a 'likely real' verdict as 'no artefact found by this model', not as proof of authenticity." %}</li>
   </ul>
   <h5>{% trans "Reading the scores" %}</h5>
   <p class="dg-muted">{% trans "A score is the model's synthetic-class output, not the probability that the content is fake. Between the real and fake thresholds the platform returns an explicit inconclusive verdict. No automated result is proof; human review decides borderline cases." %}</p>
