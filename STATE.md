@@ -39,3 +39,10 @@
 - Verified: int8 vs fp32 torch parity on 2 images + 2 audio files; full web flow (upload->worker->result) image 0.7s, audio 1.3-3.2s.
 - 36 tests pass. README honesty matrix + WINDOWS_SETUP.md written.
 - Next: PythonAnywhere deploy (deepguardai), then final report.
+
+## Run 4 (03:05-03:45) - LIVE
+- Image model swapped to Organika/sdxl-detector (18/18 on check set), audio to mo-thecreator/Deepfake-audio-detection (4/5).
+- ONNX int8 exports uploaded to https://huggingface.co/omar-99/deepguard-onnx.
+- cv2 optional (PIL fallbacks); status polling URL fixed; limitation copy updated.
+- Deployed: https://deepguardai.pythonanywhere.com (image-only, ~65 CPU-s per analysis, demo account dg_demo01).
+- Smoke tested live: Flux portrait 0.999 likely_fake, real photo 0.064 likely_real, backend onnx_local.
