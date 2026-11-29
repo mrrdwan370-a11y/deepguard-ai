@@ -76,7 +76,7 @@
     <p class="dg-muted small">{% trans "Multimodal" %}: {{ result.explanation.multimodal_blend }}</p>
     {% endif %}
     <h5>{% trans "Limitations" %}</h5>
-    <ul class="dg-muted small">{% for lim in result.limitations %}<li>{{ lim }}</li>{% endfor %}</ul>
+    <ul class="dg-muted small">{% for lim in result.limitations %}<li>{% trans lim %}</li>{% endfor %}</ul>
     <details class="mt-2"><summary class="dg-muted">{% trans "Raw explanation data" %}</summary>
       <pre class="small dg-muted mt-2" style="max-height:300px;overflow:auto">{{ explanation_json }}</pre>
     </details>
