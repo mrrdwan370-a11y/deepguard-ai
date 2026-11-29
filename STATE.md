@@ -5,16 +5,18 @@
 - 36 tests, ALL PASSING (mocked externals at service boundary).
 - DB migrated locally; superuser admin2/admin123 local only.
 
+## Done (run 2 checkpoint)
+- README.md, Dockerfile, docker-compose.yml, render.yaml, scripts/evaluate.py written.
+- Arabic locale: locale/ar/LC_MESSAGES/django.po + compiled django.mo (252 strings, custom msgfmt; regenerate with python3 /tmp/make_locale.py . if templates change).
+- Visual check OK: landing EN + AR (RTL), dashboard (screenshots looked right).
+- Zip: /downloads/deepguard.zip (148 files, no secrets/db/media).
+- GitHub: repo live at https://github.com/mrrdwan370-a11y/deepguard-ai (gh CLI authenticated via device flow in this box; credentials in ~/.config/gh).
+- Hugging Face: account mrrdwan370@gmail.com already existed (username omar-99); password RESET via Gmail link to a vault-generated password (vault "Hugging Face (mrrdwan370)"). Fine-grained Inference token "deepguard" created; stored in vault "Hugging Face API token (deepguard)" and in context.
+
 ## Next (resume here)
-1. README.md (full install docs EN), Dockerfile, docker-compose.yml, render.yaml, scripts/evaluate.py.
-2. locale/ar django.po full translation + compile with `python -m django compilemessages` (check gettext available; else pip msgfmt alternative: `polib` save as .mo).
-3. runserver smoke test + screenshot landing/dashboard; check visual quality.
-4. Zip (no secrets, no db.sqlite3, no media/) -> /downloads/deepguard.zip.
-5. GitHub push under @mrrdwan370-a11y via tools github (check tools help github).
-6. HF account on mrrdwan370@gmail.com via cloud browser (gmail verify via tools gmail), create token "deepguard".
-7. Render free web service from GitHub repo (vault "Render login (mrrdwan370)"), env: DJANGO_SECRET_KEY, DETECTION_BACKEND=hf_api, HF_API_TOKEN, DJANGO_ALLOWED_HOSTS, CSRF_TRUSTED_ORIGINS, GENERATION_PROVIDER=pollinations. Build cmd: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py compilemessages && python manage.py collectstatic --noinput. Start: gunicorn deepguard.wsgi --bind 0.0.0.0:$PORT.
-8. Live smoke test: register, image analysis (real HF call), generation (real pollinations call).
-9. Final report to main: URL + zip + honest limitations.
+1. Render deploy (cloud browser, config-b lease may still be alive; vault "Render login (mrrdwan370)"). dashboard.render.com -> New Web Service -> public repo URL https://github.com/mrrdwan370-a11y/deepguard-ai. Build: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py collectstatic --noinput. Start: gunicorn deepguard.wsgi --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300. Env: DJANGO_SECRET_KEY=<generate>, DJANGO_DEBUG=false, DJANGO_ALLOWED_HOSTS=<host>, CSRF_TRUSTED_ORIGINS=https://<host>, DETECTION_BACKEND=hf_api, HF_API_TOKEN=<from vault entry>, GENERATION_PROVIDER=pollinations.
+2. Live smoke test: landing, register user, image analysis (real HF Inference call), generation (real Pollinations call), Arabic switch, Swagger.
+3. Rebuild zip if code changed; final report to main: URL + zip + copy_urls + limitations.
 
 ## Decisions
 - Image model: dima806/deepfake_vs_real_image_detection (ViT-base). Audio: MelodyMachine/Deepfake-audio-detection-V2 (wav2vec2). Both real pretrained HF models.
