@@ -231,8 +231,11 @@ class OnnxLocalBackend:
         mean = np.array(cfg.get("image_mean", [0.5, 0.5, 0.5]), dtype="float32")
         std = np.array(cfg.get("image_std", [0.5, 0.5, 0.5]), dtype="float32")
         rescale = float(cfg.get("rescale_factor", 1 / 255.0))
+        # resample codes follow PIL: 0 nearest, 1 lanczos, 2 bilinear, 3 bicubic, 4 box, 5 hamming
+        filters = {0: Image.NEAREST, 1: Image.LANCZOS, 2: Image.BILINEAR, 3: Image.BICUBIC, 4: Image.BOX, 5: Image.HAMMING}
+        resample = filters.get(int(cfg.get("resample", 2)), Image.BILINEAR)
         img = Image.open(io.BytesIO(image_bytes)).convert("RGB")
-        img = img.resize((int(size["width"]), int(size["height"])), Image.BILINEAR)
+        img = img.resize((int(size["width"]), int(size["height"])), resample)
         x = np.asarray(img, dtype="float32") * rescale
         x = (x - mean) / std
         x = np.transpose(x, (2, 0, 1))[None, ...]  # NCHW

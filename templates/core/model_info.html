@@ -19,10 +19,10 @@
   </table>
   <h5>{% trans "Published model metrics (from the model cards)" %}</h5>
   <ul class="dg-muted">
-    <li>{% trans "Image detector: ViT-base fine-tuned for deepfake-vs-real; F1 0.9927 on its own 76k-image test split. The author warns of concept drift on newer generators." %}</li>
-    <li>{% trans "Audio detector: wav2vec2 fine-tuned for synthetic speech; 99.73% accuracy on its own evaluation set." %}</li>
-    <li>{% trans "The onnx_local backend runs int8-quantized ONNX exports of these same two checkpoints. Quantization keeps the answers within about one point of the full-precision model on our test files; it is a size/speed trade, not a different model." %}</li>
-    <li>{% trans "Known limits: the image detector was trained on older generator families and can label a modern diffusion portrait as real. Treat a 'likely real' verdict as 'no artefact found by this model', not as proof of authenticity." %}</li>
+    <li>{% trans "Image detector: Swin transformer fine-tuned to separate real photographs from SDXL/Flux-style generated images (Organika/sdxl-detector). On our own 18-image check set (6 generated, 12 real photos) it called all 18 correctly; that is a sanity check, not a benchmark." %}</li>
+    <li>{% trans "Audio detector: wav2vec2 fine-tuned for synthetic speech (mo-thecreator/Deepfake-audio-detection). It flagged 4 of 5 synthetic samples (gTTS English and Arabic, Edge neural Arabic) as fake and the real human recording as real; one English neural voice passed as real." %}</li>
+    <li>{% trans "The onnx_local backend runs int8-quantized ONNX exports of these same two checkpoints. On our test files the int8 answers match the full-precision model to within about one point; it is a size and speed trade, not a different model." %}</li>
+    <li>{% trans "Known limits: detectors learn the artefacts of the generators they were trained on. A newer generator can pass as real, and heavy re-compression or upscaling can push a real photo towards fake. Treat a verdict as 'what this model found', not as proof." %}</li>
   </ul>
   <h5>{% trans "Reading the scores" %}</h5>
   <p class="dg-muted">{% trans "A score is the model's synthetic-class output, not the probability that the content is fake. Between the real and fake thresholds the platform returns an explicit inconclusive verdict. No automated result is proof; human review decides borderline cases." %}</p>

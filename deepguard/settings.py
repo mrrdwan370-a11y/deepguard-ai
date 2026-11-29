@@ -149,8 +149,8 @@ SPECTACULAR_SETTINGS = {
 DETECTION_BACKEND = os.environ.get("DETECTION_BACKEND", "onnx_local")  # "onnx_local", "local" (torch), or "hf_api" (HF paid)
 ONNX_MODELS_DIR = os.environ.get("ONNX_MODELS_DIR", str(BASE_DIR / "models_onnx"))
 HF_API_TOKEN = os.environ.get("HF_API_TOKEN", "")
-HF_IMAGE_MODEL = os.environ.get("HF_IMAGE_MODEL", "dima806/deepfake_vs_real_image_detection")
-HF_AUDIO_MODEL = os.environ.get("HF_AUDIO_MODEL", "MelodyMachine/Deepfake-audio-detection-V2")
+HF_IMAGE_MODEL = os.environ.get("HF_IMAGE_MODEL", "Organika/sdxl-detector")
+HF_AUDIO_MODEL = os.environ.get("HF_AUDIO_MODEL", "mo-thecreator/Deepfake-audio-detection")
 DETECTOR_MODEL_VERSION = os.environ.get("DETECTOR_MODEL_VERSION", "1.0.0")
 
 DETECTION_FAKE_THRESHOLD = env_float("DETECTION_FAKE_THRESHOLD", 0.65)

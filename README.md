@@ -62,8 +62,8 @@ Written plainly, because a demo that overstates itself is worse than no demo.
 
 | Capability | Local Windows install | Free public demo | Notes |
 |---|---|---|---|
-| Image deepfake detection | Yes, real ViT weights | Yes | int8 ONNX on the demo, full precision on your PC |
-| Audio deepfake detection | Yes, real wav2vec2 weights | Depends on the host's disk | 122 MB model; some free hosts cannot hold it |
+| Image deepfake detection | Yes, real Swin weights (Organika/sdxl-detector) | Yes | int8 ONNX on the demo, full precision on your PC |
+| Audio deepfake detection | Yes, real wav2vec2 weights (mo-thecreator/Deepfake-audio-detection) | Depends on the host's disk | 122 MB model; some free hosts cannot hold it |
 | Grad-CAM / heatmap explanation | Yes | Image only | needs torch, so local only |
 | Video analysis (frame sampling) | Yes | No | needs OpenCV decode + many frames; too slow for 100 CPU-s/day hosts |
 | Text-to-image generation (labelled AI-generated) | Yes (free Pollinations API) | Yes | labelled as AI-generated in the UI and in the file metadata |
@@ -72,6 +72,8 @@ Written plainly, because a demo that overstates itself is worse than no demo.
 | Real face-swap / synthetic video detection | **No** | **No** | no suitable open model bundled |
 | PDF forensic report (Arabic + English) | Yes | Yes | reportlab, Arabic reshaping |
 | REST API + Swagger | Yes | Yes | /api/docs/ |
+
+Image model choice: the original dima806 deepfake detector scored a Flux portrait as 99.9% real, so it was replaced by `Organika/sdxl-detector`. On an 18-image check set (6 generated with Flux, 12 real photographs at native resolution) it called all 18 correctly. Audio: `mo-thecreator/Deepfake-audio-detection` flags gTTS (English/Arabic) and Edge neural Arabic as fake and real human speech as real, but one English neural voice passed as real. These are sanity checks, not benchmarks.
 
 Everything the platform reports comes from a real pretrained model. When the
 model cannot answer, the platform returns an explicit **inconclusive** verdict
