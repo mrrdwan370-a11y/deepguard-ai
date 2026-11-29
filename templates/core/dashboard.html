@@ -1,0 +1,83 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Dashboard" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">{% trans "Dashboard" %}</h2>
+  <span class="dg-chip">{% trans "Plan" %}: {{ usage.plan|upper }} &middot; {{ usage.month }}</span>
+</div>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3"><div class="dg-card text-center">
+    <div class="dg-stat" style="color:var(--dg-accent)">{{ total_analyses }}</div>
+    <div class="dg-muted">{% trans "Files analyzed" %}</div></div></div>
+  <div class="col-6 col-md-3"><div class="dg-card text-center">
+    <div class="dg-stat dg-verdict-fake">{{ high_risk }}</div>
+    <div class="dg-muted">{% trans "High-risk findings" %}</div></div></div>
+  <div class="col-6 col-md-3"><div class="dg-card text-center">
+    <div class="dg-stat" style="color:#fbbf24">{{ inconclusive }}</div>
+    <div class="dg-muted">{% trans "Inconclusive" %}</div></div></div>
+  <div class="col-6 col-md-3"><div class="dg-card text-center">
+    <div class="dg-stat" style="color:var(--dg-accent-2)">{{ generated_total }}</div>
+    <div class="dg-muted">{% trans "Media generated" %}</div></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-4"><div class="dg-card h-100">
+    <h5>{% trans "Verdict distribution" %}</h5><canvas id="verdictChart"></canvas>
+  </div></div>
+  <div class="col-lg-4"><div class="dg-card h-100">
+    <h5>{% trans "Analyses by type" %}</h5><canvas id="kindChart"></canvas>
+  </div></div>
+  <div class="col-lg-4"><div class="dg-card h-100">
+    <h5>{% trans "Avg processing (ms)" %}</h5><canvas id="perfChart"></canvas>
+  </div></div>
+</div>
+<div class="row g-4 mt-1">
+  <div class="col-lg-6"><div class="dg-card">
+    <h5><i class="bi bi-clock-history"></i> {% trans "Recent analyses" %}</h5>
+    <div class="list-group list-group-flush">
+      {% for t in recent_tasks %}
+      <a href="{% url 'detection:status' t.pk %}" class="list-group-item d-flex justify-content-between">
+        <span><i class="bi bi-file-earmark-{{ t.media.media_type }}"></i> {{ t.media.original_name|truncatechars:30 }}</span>
+        <span>
+          {% if t.result %}
+            {% if t.result.verdict == 'likely_fake' %}<span class="dg-verdict-fake">{% trans "Likely fake" %}</span>
+            {% elif t.result.verdict == 'likely_real' %}<span class="dg-verdict-real">{% trans "Likely real" %}</span>
+            {% else %}<span class="dg-verdict-inconclusive">{% trans "Inconclusive" %}</span>{% endif %}
+          {% else %}<span class="dg-muted">{{ t.get_status_display }}</span>{% endif %}
+        </span>
+      </a>
+      {% empty %}<div class="dg-muted p-2">{% trans "No analyses yet." %}</div>{% endfor %}
+    </div>
+  </div></div>
+  <div class="col-lg-6"><div class="dg-card">
+    <h5><i class="bi bi-stars"></i> {% trans "Recent generations" %}</h5>
+    <div class="row g-2">
+      {% for g in recent_gens %}
+      <div class="col-3"><a href="{% url 'generation:task_status' g.pk %}">
+        <img src="{{ g.media.file.url }}" class="img-fluid rounded" alt="AI generated">
+      </a></div>
+      {% empty %}<div class="dg-muted p-2">{% trans "Nothing generated yet." %}</div>{% endfor %}
+    </div>
+    <h5 class="mt-4"><i class="bi bi-bar-chart"></i> {% trans "Monthly usage" %}</h5>
+    {% for kind, u in usage.kinds.items %}
+    <div class="mb-2">
+      <div class="d-flex justify-content-between small"><span>{{ kind }}</span><span>{{ u.used }} / {{ u.limit }}</span></div>
+      <div class="progress" style="height:6px">
+        <div class="progress-bar" style="width:{% widthratio u.used u.limit 100 %}%; background:linear-gradient(90deg,var(--dg-accent),var(--dg-accent-2))"></div>
+      </div>
+    </div>
+    {% endfor %}
+  </div></div>
+</div>
+{% endblock %}
+{% block scripts %}
+<script>
+const verdicts = {{ verdicts_json|safe }};
+const kinds = {{ by_kind_json|safe }};
+const perf = {{ perf_json|safe }};
+const grid = {color:'rgba(148,163,184,.15)'};
+const ticks = {color:'#94a3b8'};
+new Chart(verdictChart, {type:'doughnut', data:{labels:Object.keys(verdicts), datasets:[{data:Object.values(verdicts), backgroundColor:['#f87171','#34d399','#fbbf24']} ]}, options:{plugins:{legend:{labels:ticks}}}});
+new Chart(kindChart, {type:'bar', data:{labels:Object.keys(kinds), datasets:[{data:Object.values(kinds), backgroundColor:'#22d3ee'}]}, options:{plugins:{legend:{display:false}}, scales:{x:{ticks,grid}, y:{ticks,grid}}}});
+new Chart(perfChart, {type:'bar', data:{labels:Object.keys(perf), datasets:[{data:Object.values(perf), backgroundColor:'#818cf8'}]}, options:{plugins:{legend:{display:false}}, scales:{x:{ticks,grid}, y:{ticks,grid}}}});
+</script>
+{% endblock %}

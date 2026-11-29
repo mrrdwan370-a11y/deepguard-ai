@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Analysis" %} #{{ task.pk }} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="dg-card text-center" id="statusCard">
+  <h3>{% trans "Analyzing" %}: {{ task.media.original_name|truncatechars:40 }}</h3>
+  <p class="dg-muted">{{ task.get_kind_display }} &middot; {% trans "Task" %} #{{ task.pk }}</p>
+  <div id="spinner" class="my-4">
+    <div class="spinner-border" style="color:var(--dg-accent);width:3rem;height:3rem"></div>
+    <p class="dg-muted mt-2">{% trans "Running real model inference. Videos analyze several frames and can take a few minutes." %}</p>
+  </div>
+  <div id="failedBox" class="alert alert-danger d-none text-start"></div>
+</div>
+</div></div>
+{% endblock %}
+{% block scripts %}
+<script>
+const taskId = {{ task.pk }};
+const resultUrl = "{% url 'detection:result' task.pk %}";
+async function poll() {
+  try {
+    const r = await fetch(`task/json/`);
+    const data = await r.json();
+    if (data.status === 'completed') { window.location = resultUrl; return; }
+    if (data.status === 'failed') {
+      document.getElementById('spinner').classList.add('d-none');
+      const box = document.getElementById('failedBox');
+      box.classList.remove('d-none');
+      box.textContent = "{% trans 'Analysis failed honestly - no result was fabricated. Reason: ' %}" + data.error;
+      return;
+    }
+  } catch (e) {}
+  setTimeout(poll, 3000);
+}
+{% if task.status == 'completed' %}window.location = resultUrl;
+{% elif task.status == 'failed' %}document.getElementById('spinner').classList.add('d-none');
+{% else %}poll();{% endif %}
+</script>
+{% endblock %}

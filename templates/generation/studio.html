@@ -1,0 +1,59 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "AI generation studio" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-2">
+  <h2 class="mb-0">{% trans "AI generation studio" %}</h2>
+  <div>
+    <a class="btn btn-outline-light btn-sm" href="{% url 'generation:characters' %}"><i class="bi bi-person-bounding-box"></i> {% trans "Character studio" %}</a>
+    <a class="btn btn-outline-light btn-sm" href="{% url 'generation:video_studio' %}"><i class="bi bi-camera-video"></i> {% trans "Video studio" %}</a>
+    <a class="btn btn-outline-light btn-sm" href="{% url 'generation:consents' %}"><i class="bi bi-file-earmark-check"></i> {% trans "Consent records" %}</a>
+  </div>
+</div>
+<p class="dg-muted">{% trans "Real generation via the Pollinations free FLUX API. Every image is labeled AI-generated and carries a provenance record." %}</p>
+<div class="row g-4">
+<div class="col-lg-5">
+  <div class="dg-card">
+    <h5>{% trans "New image" %}</h5>
+    <form method="post" action="{% url 'generation:generate_image' %}">{% csrf_token %}
+      <div class="mb-3"><label class="form-label">{% trans "Prompt" %}</label>
+        <textarea class="form-control" name="prompt" rows="3" required placeholder="{% trans 'A crystal lighthouse on a cliff at dusk, cinematic lighting' %}"></textarea></div>
+      <div class="mb-3"><label class="form-label">{% trans "Negative prompt (optional)" %}</label>
+        <input class="form-control" name="negative_prompt" placeholder="blurry, watermark"></div>
+      <div class="row g-2 mb-3">
+        <div class="col"><label class="form-label">{% trans "Width" %}</label>
+          <select class="form-select" name="width"><option>768</option><option>512</option><option>1024</option></select></div>
+        <div class="col"><label class="form-label">{% trans "Height" %}</label>
+          <select class="form-select" name="height"><option>768</option><option>512</option><option>1024</option></select></div>
+        <div class="col"><label class="form-label">{% trans "Seed (optional)" %}</label>
+          <input class="form-control" name="seed" type="number" min="1"></div>
+      </div>
+      <div class="mb-3"><label class="form-label">{% trans "Character (optional)" %}</label>
+        <select class="form-select" name="character">
+          <option value="">{% trans "None - free prompt" %}</option>
+          {% for c in characters %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
+        </select>
+        <div class="dg-muted small mt-1">{% trans "Character scenes use the character's description and fixed seed for repeatable results." %}</div>
+      </div>
+      <button class="btn dg-btn-primary w-100"><i class="bi bi-stars"></i> {% trans "Generate" %}</button>
+    </form>
+  </div>
+</div>
+<div class="col-lg-7">
+  <div class="dg-card">
+    <h5>{% trans "Generation history" %}</h5>
+    <div class="row g-3">
+      {% for t in tasks %}
+      <div class="col-md-4">
+        <a href="{% url 'generation:task_status' t.pk %}" class="text-decoration-none">
+        {% if t.media %}<img src="{{ t.media.file.url }}" class="img-fluid rounded">
+        {% else %}<div class="dg-glass d-flex align-items-center justify-content-center rounded" style="height:120px">
+          <span class="dg-muted small">{{ t.get_status_display }}</span></div>{% endif %}
+        <div class="small dg-muted mt-1">{{ t.prompt|truncatechars:40 }}</div>
+        </a>
+      </div>
+      {% empty %}<div class="dg-muted p-2">{% trans "Nothing generated yet." %}</div>{% endfor %}
+    </div>
+  </div>
+</div>
+</div>
+{% endblock %}

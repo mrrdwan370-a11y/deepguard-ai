@@ -1,0 +1,24 @@
+# Render blueprint (free web service). SQLite on ephemeral disk: uploads and
+# the database reset on redeploy - acceptable for the demo, stated in README.
+services:
+  - type: web
+    name: deepguard-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python manage.py migrate --noinput && python manage.py compilemessages && python manage.py collectstatic --noinput
+    startCommand: gunicorn deepguard.wsgi --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 300
+    envVars:
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DETECTION_BACKEND
+        value: hf_api
+      - key: HF_API_TOKEN
+        sync: false
+      - key: GENERATION_PROVIDER
+        value: pollinations
+      - key: DJANGO_ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false

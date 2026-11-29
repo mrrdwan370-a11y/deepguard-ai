@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Analysis history" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Analysis history" %}</h2>
+<div class="dg-card">
+<table class="table">
+  <thead><tr><th>#</th><th>{% trans "File" %}</th><th>{% trans "Type" %}</th><th>{% trans "Status" %}</th><th>{% trans "Verdict" %}</th><th>{% trans "Score" %}</th><th>{% trans "Date" %}</th></tr></thead>
+  <tbody>
+  {% for t in tasks %}
+  <tr>
+    <td><a href="{% url 'detection:status' t.pk %}">{{ t.pk }}</a></td>
+    <td>{{ t.media.original_name|truncatechars:32 }}</td>
+    <td>{{ t.get_kind_display }}</td>
+    <td>{{ t.get_status_display }}</td>
+    <td>{% if t.result %}
+      {% if t.result.verdict == 'likely_fake' %}<span class="dg-verdict-fake">{% trans "Likely fake" %}</span>
+      {% elif t.result.verdict == 'likely_real' %}<span class="dg-verdict-real">{% trans "Likely real" %}</span>
+      {% else %}<span class="dg-verdict-inconclusive">{% trans "Inconclusive" %}</span>{% endif %}
+    {% else %}-{% endif %}</td>
+    <td>{% if t.result %}{{ t.result.fake_score|floatformat:2 }}{% else %}-{% endif %}</td>
+    <td class="dg-muted">{{ t.created_at|date:"Y-m-d H:i" }}</td>
+  </tr>
+  {% empty %}<tr><td colspan="7" class="dg-muted">{% trans "No analyses yet." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

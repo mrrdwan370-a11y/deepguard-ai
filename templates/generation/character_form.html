@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "New character" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="dg-card">
+  <h3 class="mb-3">{% trans "New fictional character" %}</h3>
+  <form method="post">{% csrf_token %}
+    <div class="mb-3"><label class="form-label">{% trans "Name" %}</label>
+      <input class="form-control" name="name" required maxlength="120"></div>
+    <div class="mb-3"><label class="form-label">{% trans "Appearance description" %}</label>
+      <textarea class="form-control" name="description" rows="4" required placeholder="{% trans 'Young explorer with silver hair, green eyes, blue jacket, freckles' %}"></textarea></div>
+    <div class="mb-3"><label class="form-label">{% trans "Style" %}</label>
+      <input class="form-control" name="style" placeholder="cinematic / anime / watercolor"></div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" name="confirmed_fictional" id="cf" required>
+      <label class="form-check-label" for="cf">{% trans "I confirm this character is fictional and not based on a real person." %}</label>
+    </div>
+    <button class="btn dg-btn-primary w-100">{% trans "Create character" %}</button>
+  </form>
+</div>
+</div></div>
+{% endblock %}

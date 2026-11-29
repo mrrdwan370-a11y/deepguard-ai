@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Upload" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6">
+<div class="dg-card">
+  <h3 class="mb-3">
+    {% if media_type == 'image' %}<i class="bi bi-image"></i> {% trans "Image analysis" %}
+    {% elif media_type == 'video' %}<i class="bi bi-camera-video"></i> {% trans "Video analysis" %}
+    {% else %}<i class="bi bi-soundwave"></i> {% trans "Audio analysis" %}{% endif %}
+  </h3>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="mb-3">
+      <input class="form-control" type="file" name="file" required
+        {% if media_type == 'image' %}accept="image/*"{% elif media_type == 'video' %}accept="video/*"{% else %}accept="audio/*"{% endif %}>
+      <div class="dg-muted small mt-1">
+        {% if media_type == 'image' %}{% trans "JPEG, PNG, WebP or BMP, up to 10 MB." %}
+        {% elif media_type == 'video' %}{% trans "MP4, MOV, AVI, WebM or MKV, up to 60 MB." %}
+        {% else %}{% trans "MP3, WAV, OGG, WebM, M4A or FLAC, up to 25 MB." %}{% endif %}
+      </div>
+    </div>
+    <button class="btn dg-btn-primary w-100"><i class="bi bi-play-fill"></i> {% trans "Start analysis" %}</button>
+  </form>
+</div>
+</div></div>
+{% endblock %}

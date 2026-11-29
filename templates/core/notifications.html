@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Notifications" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Notifications" %}</h2>
+<div class="dg-card">
+  <div class="list-group list-group-flush">
+    {% for n in items %}
+    <div class="list-group-item d-flex justify-content-between">
+      <span>{% if n.url %}<a href="{{ n.url }}">{{ n.title }}</a>{% else %}{{ n.title }}{% endif %}
+        {% if n.body %}<div class="dg-muted small">{{ n.body }}</div>{% endif %}</span>
+      <span class="dg-muted small">{{ n.created_at|date:"Y-m-d H:i" }}</span>
+    </div>
+    {% empty %}<div class="dg-muted p-2">{% trans "No notifications." %}</div>{% endfor %}
+  </div>
+</div>
+{% endblock %}

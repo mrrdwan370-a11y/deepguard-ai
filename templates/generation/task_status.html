@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Generation" %} #{{ task.pk }} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-8">
+<div class="dg-card" id="card">
+  <h4>{% trans "Generation task" %} #{{ task.pk }}</h4>
+  <p class="dg-muted">{{ task.prompt }}</p>
+  <div id="spinner" class="text-center my-4 {% if task.status == 'completed' or task.status == 'failed' or task.status == 'unavailable' %}d-none{% endif %}">
+    <div class="spinner-border" style="color:var(--dg-accent-2);width:3rem;height:3rem"></div>
+    <p class="dg-muted mt-2">{% trans "Generating with the free provider; this can take up to a minute under load." %}</p>
+  </div>
+  <div id="done" class="{% if task.status != 'completed' %}d-none{% endif %}">
+    {% if task.media %}
+    <img src="{{ task.media.file.url }}" class="img-fluid rounded mb-3">
+    <div class="d-flex gap-2 flex-wrap">
+      <a class="btn dg-btn-primary" href="{% url 'generation:download_labeled' task.media.pk %}"><i class="bi bi-download"></i> {% trans "Download (labeled)" %}</a>
+      <a class="btn btn-outline-light" href="{% url 'generation:provenance_json' task.media.pk %}"><i class="bi bi-diagram-3"></i> {% trans "Provenance record" %}</a>
+    </div>
+    <p class="dg-muted small mt-2"><span class="dg-chip">AI-GENERATED</span> {% trans "Downloads carry a visible AI-generated label. Seed" %}: {{ task.media.seed }}</p>
+    {% endif %}
+  </div>
+  <div id="failed" class="alert alert-danger {% if task.status != 'failed' and task.status != 'unavailable' %}d-none{% endif %}">{{ task.error_message }}</div>
+</div>
+</div></div>
+{% endblock %}
+{% block scripts %}
+{% if task.status != 'completed' and task.status != 'failed' and task.status != 'unavailable' %}
+<script>
+async function poll() {
+  try {
+    const r = await fetch("json/"); const d = await r.json();
+    if (d.status === 'completed' || d.status === 'failed' || d.status === 'unavailable') { location.reload(); return; }
+  } catch (e) {}
+  setTimeout(poll, 4000);
+}
+poll();
+</script>
+{% endif %}
+{% endblock %}

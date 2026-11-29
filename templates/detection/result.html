@@ -1,0 +1,95 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Result" %} #{{ task.pk }} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">{% trans "Analysis result" %}</h2>
+  <a class="btn dg-btn-primary" href="{% url 'reports:generate' task.pk %}"><i class="bi bi-file-earmark-pdf"></i> {% trans "Generate PDF report" %}</a>
+</div>
+<div class="row g-4">
+<div class="col-lg-5">
+  <div class="dg-card text-center">
+    {% if task.media.media_type == 'image' %}
+      <img src="{{ task.media.file.url }}" class="img-fluid rounded mb-3" alt="analyzed image">
+    {% elif task.media.media_type == 'video' %}
+      <video src="{{ task.media.file.url }}" class="w-100 rounded mb-3" controls></video>
+    {% else %}
+      <audio src="{{ task.media.file.url }}" class="w-100 mb-3" controls></audio>
+    {% endif %}
+    <div class="dg-muted small">
+      {{ task.media.original_name }} &middot; {{ task.media.size_bytes|filesizeformat }}<br>
+      SHA-256: <code style="font-size:.7rem">{{ task.media.sha256 }}</code>
+    </div>
+  </div>
+  {% if suspicious %}
+  <div class="dg-card mt-3">
+    <h5>{% trans "Suspicious frames" %}</h5>
+    <div class="row g-2">
+      {% for f in suspicious %}
+      <div class="col-4 text-center">
+        {% if f.thumbnail %}<img src="{{ f.thumbnail.url }}" class="img-fluid rounded">{% endif %}
+        <div class="small dg-muted">{{ f.timestamp_ms|floatformat:0 }} ms &middot; {{ f.fake_score|floatformat:2 }}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+<div class="col-lg-7">
+  <div class="dg-card">
+    <h4>
+      {% if result.verdict == 'likely_fake' %}<span class="dg-verdict-fake"><i class="bi bi-exclamation-octagon"></i> {% trans "Likely synthetic / manipulated" %}</span>
+      {% elif result.verdict == 'likely_real' %}<span class="dg-verdict-real"><i class="bi bi-check-circle"></i> {% trans "Likely authentic" %}</span>
+      {% else %}<span class="dg-verdict-inconclusive"><i class="bi bi-question-circle"></i> {% trans "Inconclusive" %}</span>{% endif %}
+    </h4>
+    <div class="row text-center mt-3">
+      <div class="col-4"><div class="dg-stat dg-verdict-fake">{{ result.fake_score|floatformat:3 }}</div><div class="dg-muted small">{% trans "Synthetic score" %}</div></div>
+      <div class="col-4"><div class="dg-stat dg-verdict-real">{{ result.real_score|floatformat:3 }}</div><div class="dg-muted small">{% trans "Authentic score" %}</div></div>
+      <div class="col-4"><div class="dg-stat">{{ result.faces_detected }}</div><div class="dg-muted small">{% trans "Faces" %}</div></div>
+    </div>
+    <hr style="border-color:rgba(148,163,184,.15)">
+    <table class="table small">
+      <tr><th>{% trans "Model" %}</th><td><code>{{ result.model_name }}</code> v{{ result.model_version }}</td></tr>
+      <tr><th>{% trans "Backend" %}</th><td><code>{{ result.backend }}</code></td></tr>
+      <tr><th>{% trans "Processing time" %}</th><td>{{ result.processing_ms }} ms</td></tr>
+    </table>
+    {% if audio %}
+    <h5><i class="bi bi-soundwave"></i> {% trans "Audio track" %}</h5>
+    <table class="table small">
+      <tr><th>{% trans "Duration" %}</th><td>{{ audio.duration_seconds }} s</td></tr>
+      <tr><th>{% trans "Audio synthetic score" %}</th><td>{{ audio.fake_score|floatformat:3 }}</td></tr>
+      <tr><th>{% trans "Audio model" %}</th><td><code>{{ audio.model_name }}</code></td></tr>
+      {% if audio.av_sync_note %}<tr><th colspan="2" class="dg-muted">{{ audio.av_sync_note }}</th></tr>{% endif %}
+    </table>
+    {% endif %}
+    {% if frames %}
+    <h5>{% trans "Frame scores over time" %}</h5>
+    <canvas id="frameChart" height="120"></canvas>
+    {% endif %}
+    {% if result.explanation.notes %}
+    <h5>{% trans "Technical notes" %}</h5>
+    <ul class="dg-muted">{% for n in result.explanation.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+    {% endif %}
+    {% if result.explanation.aggregation_rule %}
+    <p class="dg-muted small">{% trans "Aggregation" %}: {{ result.explanation.aggregation_rule }}</p>
+    {% endif %}
+    {% if result.explanation.multimodal_blend %}
+    <p class="dg-muted small">{% trans "Multimodal" %}: {{ result.explanation.multimodal_blend }}</p>
+    {% endif %}
+    <h5>{% trans "Limitations" %}</h5>
+    <ul class="dg-muted small">{% for lim in result.limitations %}<li>{{ lim }}</li>{% endfor %}</ul>
+    <details class="mt-2"><summary class="dg-muted">{% trans "Raw explanation data" %}</summary>
+      <pre class="small dg-muted mt-2" style="max-height:300px;overflow:auto">{{ explanation_json }}</pre>
+    </details>
+  </div>
+</div>
+</div>
+{% endblock %}
+{% block scripts %}
+{% if frames %}
+<script>
+const chart = {{ chart|safe }};
+new Chart(frameChart, {type:'line', data:{labels:chart.labels, datasets:[{label:'synthetic score', data:chart.scores, borderColor:'#22d3ee', backgroundColor:'rgba(34,211,238,.15)', fill:true, tension:.3}]},
+options:{scales:{x:{title:{display:true,text:'seconds',color:'#94a3b8'},ticks:{color:'#94a3b8'}}, y:{min:0,max:1,ticks:{color:'#94a3b8'}}}, plugins:{legend:{labels:{color:'#94a3b8'}}}}});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,41 @@
+version: "3.9"
+# Full local stack: PostgreSQL + Redis + Celery worker + web.
+# The free hosted deployment runs the lite profile (SQLite, thread runner).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: deepguard
+      POSTGRES_USER: deepguard
+      POSTGRES_PASSWORD: deepguard
+    volumes: [pgdata:/var/lib/postgresql/data]
+  redis:
+    image: redis:7-alpine
+  web:
+    build: .
+    ports: ["8000:8000"]
+    environment:
+      DATABASE_URL: postgres://deepguard:deepguard@db:5432/deepguard
+      USE_CELERY: "true"
+      CELERY_BROKER_URL: redis://redis:6379/0
+      DETECTION_BACKEND: ${DETECTION_BACKEND:-hf_api}
+      HF_API_TOKEN: ${HF_API_TOKEN:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-compose-key-change-me}
+      DJANGO_DEBUG: "true"
+    depends_on: [db, redis]
+    volumes: [media:/app/media]
+  worker:
+    build: .
+    command: celery -A deepguard worker -l info
+    environment:
+      DATABASE_URL: postgres://deepguard:deepguard@db:5432/deepguard
+      USE_CELERY: "true"
+      CELERY_BROKER_URL: redis://redis:6379/0
+      DETECTION_BACKEND: ${DETECTION_BACKEND:-hf_api}
+      HF_API_TOKEN: ${HF_API_TOKEN:-}
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-compose-key-change-me}
+    depends_on: [db, redis]
+    volumes: [media:/app/media]
+volumes:
+  pgdata:
+  media:

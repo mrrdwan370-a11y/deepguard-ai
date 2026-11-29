@@ -1,0 +1,35 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Consent records" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-3">{% trans "Consent records" %}</h2>
+<div class="dg-glass p-3 mb-4">
+  <i class="bi bi-info-circle text-warning"></i>
+  {% trans "Real-person identity transformation is disabled on this deployment. Recording consent here keeps the safety gate real: any future real-person feature checks for a valid, unrevoked record and never runs without one." %}
+</div>
+<div class="row g-4">
+<div class="col-md-5"><div class="dg-card">
+  <h5>{% trans "Record new consent" %}</h5>
+  <form method="post" enctype="multipart/form-data">{% csrf_token %}
+    <div class="mb-3"><label class="form-label">{% trans "Subject full name" %}</label>
+      <input class="form-control" name="subject_full_name" required></div>
+    <div class="mb-3"><label class="form-label">{% trans "Relationship to subject" %}</label>
+      <input class="form-control" name="relationship" placeholder="{% trans 'self / legal guardian / authorized representative' %}"></div>
+    <div class="mb-3"><label class="form-label">{% trans "Consent statement" %}</label>
+      <textarea class="form-control" name="consent_statement" rows="3" required placeholder="{% trans 'I confirm the subject gave explicit permission...' %}"></textarea></div>
+    <div class="mb-3"><label class="form-label">{% trans "Evidence file (optional)" %}</label>
+      <input class="form-control" type="file" name="evidence_file"></div>
+    <button class="btn dg-btn-primary w-100">{% trans "Record consent" %}</button>
+  </form>
+</div></div>
+<div class="col-md-7"><div class="dg-card">
+  <h5>{% trans "Your records" %}</h5>
+  <table class="table">
+    <tr><th>{% trans "Subject" %}</th><th>{% trans "Status" %}</th><th>{% trans "Date" %}</th></tr>
+    {% for r in records %}
+    <tr><td>{{ r.subject_full_name }}</td><td>{{ r.get_status_display }}</td><td class="dg-muted">{{ r.created_at|date:"Y-m-d" }}</td></tr>
+    {% empty %}<tr><td colspan="3" class="dg-muted">{% trans "No records." %}</td></tr>
+    {% endfor %}
+  </table>
+</div></div>
+</div>
+{% endblock %}

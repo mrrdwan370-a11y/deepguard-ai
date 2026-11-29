@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Subscription plans" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-2">{% trans "Subscription plans" %}</h2>
+<p class="dg-muted">{% trans "Payments are not integrated yet. Requesting a plan records a request for an administrator; nothing is charged, ever, on this deployment." %}</p>
+{% if pending_request %}
+<div class="dg-glass p-3 mb-4">{% trans "Pending request" %}: <strong>{{ pending_request.plan|upper }}</strong> {% trans "since" %} {{ pending_request.created_at|date:"Y-m-d" }}</div>
+{% endif %}
+<div class="row g-4 mb-4">
+  {% for p in plans %}
+  <div class="col-md-4"><div class="dg-card h-100 {% if subscription.plan == p.key %}border border-info{% endif %}">
+    <h4>{{ p.name }}</h4>
+    <div class="dg-stat" style="color:var(--dg-accent)">{{ p.price }}</div>
+    <ul class="dg-muted mt-3">
+      {% for f in p.features %}<li>{% trans f %}</li>{% endfor %}
+    </ul>
+    {% if subscription.plan == p.key %}
+      <span class="dg-chip">{% trans "Current plan" %}</span>
+    {% elif p.key != 'free' %}
+      <form method="post" action="{% url 'billing:request_plan' p.key %}">{% csrf_token %}
+        <button class="btn dg-btn-primary w-100 mt-2">{% trans "Request upgrade" %}</button>
+      </form>
+    {% endif %}
+  </div></div>
+  {% endfor %}
+</div>
+<div class="dg-card">
+  <h5>{% trans "This month's usage" %} ({{ usage.month }})</h5>
+  {% for kind, u in usage.kinds.items %}
+  <div class="mb-2">
+    <div class="d-flex justify-content-between small"><span>{{ kind }}</span><span>{{ u.used }} / {{ u.limit }}</span></div>
+    <div class="progress" style="height:6px"><div class="progress-bar bg-info" style="width:{% widthratio u.used u.limit 100 %}%"></div></div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

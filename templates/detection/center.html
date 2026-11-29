@@ -1,0 +1,24 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Detection center" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-2">{% trans "Detection center" %}</h2>
+<p class="dg-muted mb-4">{% trans "Upload media for real model analysis. If the evidence is unclear you get an inconclusive verdict, never a guess." %}</p>
+<div class="row g-4">
+  <div class="col-md-4"><a class="dg-card dg-hover d-block text-decoration-none h-100" href="{% url 'detection:upload' 'image' %}">
+    <i class="bi bi-image fs-2" style="color:var(--dg-accent)"></i>
+    <h4 class="mt-3 text-light">{% trans "Image analysis" %}</h4>
+    <p class="dg-muted">{% trans "AI-generated and deepfake image detection with face detection, metadata review and visual explanation." %}</p>
+  </a></div>
+  <div class="col-md-4"><a class="dg-card dg-hover d-block text-decoration-none h-100" href="{% url 'detection:upload' 'video' %}">
+    <i class="bi bi-camera-video fs-2" style="color:var(--dg-accent-2)"></i>
+    <h4 class="mt-3 text-light">{% trans "Video analysis" %}</h4>
+    <p class="dg-muted">{% trans "Frame-by-frame scoring with suspicious timestamps, temporal jumps and audio-track analysis when present." %}</p>
+  </a></div>
+  <div class="col-md-4"><a class="dg-card dg-hover d-block text-decoration-none h-100" href="{% url 'detection:upload' 'audio' %}">
+    <i class="bi bi-soundwave fs-2" style="color:var(--dg-danger)"></i>
+    <h4 class="mt-3 text-light">{% trans "Audio analysis" %}</h4>
+    <p class="dg-muted">{% trans "Synthetic speech detection with a fine-tuned wav2vec2 model on 16 kHz mono audio." %}</p>
+  </a></div>
+</div>
+<div class="mt-4"><a href="{% url 'detection:history' %}"><i class="bi bi-clock-history"></i> {% trans "Analysis history" %}</a></div>
+{% endblock %}

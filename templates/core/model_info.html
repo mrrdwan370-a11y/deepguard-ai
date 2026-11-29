@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Model transparency" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Model transparency" %}</h2>
+<div class="row g-4">
+<div class="col-lg-8"><div class="dg-card">
+  <h4>{% trans "What analyzes your files" %}</h4>
+  <table class="table">
+    <tr><th>{% trans "Image model" %}</th><td><code>{{ image_model }}</code></td></tr>
+    <tr><th>{% trans "Audio model" %}</th><td><code>{{ audio_model }}</code></td></tr>
+    <tr><th>{% trans "Inference backend" %}</th><td><code>{{ backend }}</code></td></tr>
+    <tr><th>{% trans "Fake threshold" %}</th><td>{{ fake_threshold }}</td></tr>
+    <tr><th>{% trans "Real threshold" %}</th><td>{{ real_threshold }}</td></tr>
+  </table>
+  <h5>{% trans "Published model metrics (from the model cards)" %}</h5>
+  <ul class="dg-muted">
+    <li>{% trans "Image detector: ViT-base fine-tuned for deepfake-vs-real; F1 0.9927 on its own 76k-image test split. The author warns of concept drift on newer generators." %}</li>
+    <li>{% trans "Audio detector: wav2vec2 fine-tuned for synthetic speech; 99.73% accuracy on its own evaluation set." %}</li>
+  </ul>
+  <h5>{% trans "Reading the scores" %}</h5>
+  <p class="dg-muted">{% trans "A score is the model's synthetic-class output, not the probability that the content is fake. Between the real and fake thresholds the platform returns an explicit inconclusive verdict. No automated result is proof; human review decides borderline cases." %}</p>
+  <h5>{% trans "Independent evaluation" %}</h5>
+  <p class="dg-muted">{% trans "The repository ships scripts/evaluate.py, which computes precision, recall, F1, ROC-AUC, confusion matrix, FPR and FNR on any labeled folder you provide (e.g. samples from FaceForensics++, Celeb-DF or DFDC, subject to their licenses). Datasets are not bundled." %}</p>
+</div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Video studio" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-7">
+<div class="dg-card">
+  <h3><i class="bi bi-camera-video-off text-warning"></i> {% trans "Video generation: not available here" %}</h3>
+  <p class="dg-muted">{% trans "There is no free, real text-to-video or image-to-video model that this deployment can run or call. Instead of simulating completed video tasks, DEEPGUARD AI says so plainly." %}</p>
+  <ul class="dg-muted">
+    <li>{% trans "Image generation works now in the studio." %}</li>
+    <li>{% trans "Video generation can be enabled later with a paid generation API or a GPU server running an open video model." %}</li>
+  </ul>
+  <a class="btn dg-btn-primary" href="{% url 'generation:studio' %}">{% trans "Back to image studio" %}</a>
+</div>
+</div></div>
+{% endblock %}

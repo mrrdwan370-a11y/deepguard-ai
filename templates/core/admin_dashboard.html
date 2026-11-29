@@ -1,0 +1,41 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Admin overview" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Admin overview" %}</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-3"><div class="dg-card text-center"><div class="dg-stat">{{ user_count }}</div><div class="dg-muted">{% trans "Users" %}</div></div></div>
+  <div class="col-md-3"><div class="dg-card text-center"><div class="dg-stat">{{ avg_processing|floatformat:0 }} ms</div><div class="dg-muted">{% trans "Avg analysis time" %}</div></div></div>
+  <div class="col-md-3"><div class="dg-card text-center"><div class="dg-stat">{{ pending_plan_requests|length }}</div><div class="dg-muted">{% trans "Pending plan requests" %}</div></div></div>
+  <div class="col-md-3"><div class="dg-card text-center"><a class="btn dg-btn-primary" href="/django-admin/">Django admin</a></div></div>
+</div>
+<div class="row g-4">
+  <div class="col-lg-4"><div class="dg-card"><h5>{% trans "Detection tasks" %}</h5>
+    <table class="table"><tr><th>{% trans "Status" %}</th><th>#</th></tr>
+    {% for k,v in task_counts.items %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div></div>
+  <div class="col-lg-4"><div class="dg-card"><h5>{% trans "Generation tasks" %}</h5>
+    <table class="table"><tr><th>{% trans "Status" %}</th><th>#</th></tr>
+    {% for k,v in gen_counts.items %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div></div>
+  <div class="col-lg-4"><div class="dg-card"><h5>{% trans "Plans" %}</h5>
+    <table class="table"><tr><th>{% trans "Plan" %}</th><th>#</th></tr>
+    {% for k,v in plan_counts.items %}<tr><td>{{ k }}</td><td>{{ v }}</td></tr>{% endfor %}</table></div></div>
+</div>
+<div class="row g-4 mt-1">
+  <div class="col-lg-6"><div class="dg-card"><h5>{% trans "Pending plan requests" %}</h5>
+    <div class="list-group list-group-flush">
+      {% for r in pending_plan_requests %}
+      <div class="list-group-item d-flex justify-content-between"><span>{{ r.user.username }} &rarr; {{ r.plan }}</span><span class="dg-muted small">{{ r.created_at|date:"Y-m-d" }}</span></div>
+      {% empty %}<div class="dg-muted p-2">{% trans "None." %}</div>{% endfor %}
+    </div>
+    <p class="dg-muted small mt-2">{% trans "Grant or decline in Django admin &gt; Plan requests. No payment is collected." %}</p>
+  </div></div>
+  <div class="col-lg-6"><div class="dg-card"><h5>{% trans "Recent audit log" %}</h5>
+    <div class="list-group list-group-flush" style="max-height:320px;overflow:auto">
+      {% for a in recent_audit %}
+      <div class="list-group-item d-flex justify-content-between small">
+        <span><code>{{ a.action }}</code> {{ a.user.username|default:"anon" }}</span>
+        <span class="dg-muted">{{ a.created_at|date:"m-d H:i" }}</span></div>
+      {% endfor %}
+    </div>
+  </div></div>
+</div>
+{% endblock %}

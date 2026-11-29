@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Character studio" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="mb-0">{% trans "Character studio" %}</h2>
+  <a class="btn dg-btn-primary" href="{% url 'generation:character_create' %}"><i class="bi bi-plus-lg"></i> {% trans "New character" %}</a>
+</div>
+<p class="dg-muted">{% trans "Fictional characters only. Consistency comes from reusing the character description and a fixed seed, not from identity embeddings, so appearance can still vary between scenes." %}</p>
+<div class="row g-4">
+  {% for c in characters %}
+  <div class="col-md-4"><div class="dg-card h-100">
+    <h5>{{ c.name }}</h5>
+    <p class="dg-muted small">{{ c.description|truncatechars:120 }}</p>
+    <p class="small"><span class="dg-chip">seed {{ c.seed }}</span>{% if c.style %} <span class="dg-chip">{{ c.style }}</span>{% endif %}</p>
+    <form method="post" action="{% url 'generation:character_delete' c.pk %}" onsubmit="return confirm('{% trans 'Delete this character?' %}')">{% csrf_token %}
+      <button class="btn btn-sm btn-outline-danger">{% trans "Delete" %}</button>
+    </form>
+  </div></div>
+  {% empty %}<div class="dg-muted">{% trans "No characters yet." %}</div>{% endfor %}
+</div>
+{% endblock %}

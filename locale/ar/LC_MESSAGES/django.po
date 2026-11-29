@@ -1,0 +1,762 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: deepguard 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ar\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+msgid "10 generation credits / month"
+msgstr "10 أرصدة توليد شهريًا"
+
+msgid "100 audio analyses / month"
+msgstr "100 تحليل صوت شهريًا"
+
+msgid "100 forensic reports / month"
+msgstr "100 تقرير جنائي شهريًا"
+
+msgid "1000 forensic reports / month"
+msgstr "1000 تقرير جنائي شهريًا"
+
+msgid "1000 generation credits / month"
+msgstr "1000 رصيد توليد شهريًا"
+
+msgid "150 generation credits / month"
+msgstr "150 رصيد توليد شهريًا"
+
+msgid "20 image analyses / month"
+msgstr "20 تحليل صور شهريًا"
+
+msgid "2000 image analyses / month"
+msgstr "2000 تحليل صور شهريًا"
+
+msgid "3 video analyses / month"
+msgstr "3 تحليلات فيديو شهريًا"
+
+msgid "300 image analyses / month"
+msgstr "300 تحليل صور شهريًا"
+
+msgid "5 audio analyses / month"
+msgstr "5 تحليلات صوت شهريًا"
+
+msgid "5 forensic reports / month"
+msgstr "5 تقارير جنائية شهريًا"
+
+msgid "500 video analyses / month"
+msgstr "500 تحليل فيديو شهريًا"
+
+msgid "60 video analyses / month"
+msgstr "60 تحليل فيديو شهريًا"
+
+msgid "800 audio analyses / month"
+msgstr "800 تحليل صوت شهريًا"
+
+msgid "A crystal lighthouse on a cliff at dusk, cinematic lighting"
+msgstr "منارة كريستالية على جرف عند الغسق، إضاءة سينمائية"
+
+msgid "A score is the model's synthetic-class output, not the probability that the content is fake. Between the real and fake thresholds the platform returns an explicit inconclusive verdict. No automated result is proof; human review decides borderline cases."
+msgstr "الدرجة هي ناتج النموذج للفئة الاصطناعية، وليست احتمال أن يكون المحتوى مزيفًا. بين حدّي الأصلي والمزيف تُرجع المنصة حكمًا صريحًا بأن النتيجة غير حاسمة. لا تُعد أي نتيجة آلية دليلًا؛ المراجعة البشرية هي الفاصل في الحالات الحدّية."
+
+msgid "AI generation studio"
+msgstr "استوديو التوليد بالذكاء الاصطناعي"
+
+msgid "AI-generated and deepfake image detection with face detection, metadata review and visual explanation."
+msgstr "كشف الصور المولّدة والتزييف العميق مع كشف الوجوه ومراجعة البيانات الوصفية وشرح بصري."
+
+msgid "AI-generated image detection, deepfake video frame analysis with suspicious timestamps, and synthetic audio detection, with inconclusive verdicts when the evidence is not clear."
+msgstr "كشف الصور المولّدة بالذكاء الاصطناعي وتحليل إطارات الفيديو المزيفة مع الطوابع الزمنية المشبوهة وكشف الصوت الاصطناعي، مع أحكام غير حاسمة عندما لا يكون الدليل واضحًا."
+
+msgid "API access"
+msgstr "وصول API"
+
+msgid "Active"
+msgstr "نشطة"
+
+msgid "Admin action"
+msgstr "إجراء مشرف"
+
+msgid "Admin overview"
+msgstr "لوحة المشرف"
+
+msgid "Advanced forensic reports"
+msgstr "تقارير جنائية متقدمة"
+
+msgid "Aggregation"
+msgstr "التجميع"
+
+msgid "Analyses by type"
+msgstr "التحليلات حسب النوع"
+
+msgid "Analysis"
+msgstr "التحليل"
+
+msgid "Analysis failed honestly - no result was fabricated. Reason: "
+msgstr "فشل التحليل بصدق - لم يتم اختلاق أي نتيجة. السبب: "
+
+msgid "Analysis history"
+msgstr "سجل التحليلات"
+
+msgid "Analysis result"
+msgstr "نتيجة التحليل"
+
+msgid "Analyzing"
+msgstr "جارٍ التحليل"
+
+msgid "Appearance description"
+msgstr "وصف المظهر"
+
+msgid "Audio"
+msgstr "صوت"
+
+msgid "Audio analyses"
+msgstr "تحليلات الصوت"
+
+msgid "Audio analysis"
+msgstr "تحليل الصوت"
+
+msgid "Audio detector: wav2vec2 fine-tuned for synthetic speech; 99.73% accuracy on its own evaluation set."
+msgstr "كاشف الصوت: نموذج wav2vec2 مضبوط لكشف الكلام الاصطناعي؛ بدقة 99.73% على مجموعة التقييم الخاصة به."
+
+msgid "Audio model"
+msgstr "نموذج الصوت"
+
+msgid "Audio synthetic score"
+msgstr "درجة الصوت الاصطناعي"
+
+msgid "Audio track"
+msgstr "المسار الصوتي"
+
+msgid "Authentic score"
+msgstr "درجة الأصالة"
+
+msgid "Automated results are indicators, never proof."
+msgstr "النتائج الآلية مؤشرات وليست دليلًا قاطعًا أبدًا."
+
+msgid "Avg analysis time"
+msgstr "متوسط زمن التحليل"
+
+msgid "Avg processing (ms)"
+msgstr "متوسط المعالجة (مللي ثانية)"
+
+msgid "Back to image studio"
+msgstr "العودة إلى استوديو الصور"
+
+msgid "Backend"
+msgstr "بيئة التشغيل"
+
+msgid "Business"
+msgstr "أعمال"
+
+msgid "Business analytics"
+msgstr "تحليلات أعمال"
+
+msgid "Canceled"
+msgstr "ملغاة"
+
+msgid "Character (optional)"
+msgstr "شخصية (اختياري)"
+
+msgid "Character created."
+msgstr "تم إنشاء الشخصية."
+
+msgid "Character deleted."
+msgstr "تم حذف الشخصية."
+
+msgid "Character scene"
+msgstr "مشهد شخصية"
+
+msgid "Character scenes use the character's description and fixed seed for repeatable results."
+msgstr "مشاهد الشخصية تستخدم وصفها وبذرة ثابتة لنتائج قابلة للتكرار."
+
+msgid "Character studio"
+msgstr "استوديو الشخصيات"
+
+msgid "Characters must be confirmed fictional."
+msgstr "يجب تأكيد أن الشخصية خيالية."
+
+msgid "Choose a file first."
+msgstr "اختر ملفًا أولًا."
+
+msgid "Completed"
+msgstr "مكتمل"
+
+msgid "Consent recorded"
+msgstr "تم تسجيل موافقة"
+
+msgid "Consent records"
+msgstr "سجلات الموافقة"
+
+msgid "Consent statement"
+msgstr "بيان الموافقة"
+
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+msgid "Create character"
+msgstr "إنشاء الشخصية"
+
+msgid "Create one"
+msgstr "أنشئ واحدًا"
+
+msgid "Create responsibly."
+msgstr "أنشئ بمسؤولية."
+
+msgid "Create your account"
+msgstr "أنشئ حسابك"
+
+msgid "Current plan"
+msgstr "الخطة الحالية"
+
+msgid "DEEPGUARD AI runs real pretrained detection models on your images, videos and audio, explains its reasoning, and includes an AI generation studio with mandatory labeling and consent records."
+msgstr "تشغّل DEEPGUARD AI نماذج كشف حقيقية مدرّبة مسبقًا على صورك وفيديوهاتك وصوتك وتشرح منطقها، وتتضمن استوديو توليد بالذكاء الاصطناعي مع وسم إلزامي وسجلات موافقة."
+
+msgid "Dashboard"
+msgstr "لوحة التحكم"
+
+msgid "Date"
+msgstr "التاريخ"
+
+msgid "Declined"
+msgstr "مرفوضة"
+
+msgid "Deepfake detection & synthetic media studio"
+msgstr "كشف التزييف العميق واستوديو الوسائط الاصطناعية"
+
+msgid "Delete"
+msgstr "حذف"
+
+msgid "Delete this character?"
+msgstr "حذف هذه الشخصية؟"
+
+msgid "Detect deepfakes."
+msgstr "اكشف التزييف العميق."
+
+msgid "Detection"
+msgstr "الكشف"
+
+msgid "Detection center"
+msgstr "مركز الكشف"
+
+msgid "Detection engine"
+msgstr "محرك الكشف"
+
+msgid "Detection run"
+msgstr "تشغيل كشف"
+
+msgid "Detection tasks"
+msgstr "مهام الكشف"
+
+msgid "Display name"
+msgstr "الاسم المعروض"
+
+msgid "Download (labeled)"
+msgstr "تحميل (موسوم)"
+
+msgid "Downloads carry a visible AI-generated label. Seed"
+msgstr "التحميلات تحمل وسمًا مرئيًا بأنها مولّدة بالذكاء الاصطناعي. البذرة"
+
+msgid "Duration"
+msgstr "المدة"
+
+msgid "Evidence file (optional)"
+msgstr "ملف إثبات (اختياري)"
+
+msgid "Faces"
+msgstr "الوجوه"
+
+msgid "Failed"
+msgstr "فشل"
+
+msgid "Fake threshold"
+msgstr "حد التزييف"
+
+msgid "Fictional characters only. Consistency comes from reusing the character description and a fixed seed, not from identity embeddings, so appearance can still vary between scenes."
+msgstr "شخصيات خيالية فقط. الاتساق يأتي من إعادة استخدام وصف الشخصية وبذرة ثابتة، وليس من بصمات هوية، لذا قد يختلف المظهر بين المشاهد."
+
+msgid "File"
+msgstr "الملف"
+
+msgid "Files analyzed"
+msgstr "ملفات تم تحليلها"
+
+msgid "Forensic reports"
+msgstr "التقارير الجنائية"
+
+msgid "Frame scores over time"
+msgstr "درجات الإطارات عبر الزمن"
+
+msgid "Frame-by-frame scoring with suspicious timestamps, temporal jumps and audio-track analysis when present."
+msgstr "تقييم إطارًا بإطار مع طوابع زمنية مشبوهة وقفزات زمنية وتحليل المسار الصوتي عند وجوده."
+
+msgid "Free"
+msgstr "مجاني"
+
+msgid "Generate"
+msgstr "ولّد"
+
+msgid "Generate PDF report"
+msgstr "إنشاء تقرير PDF"
+
+msgid "Generate from a completed analysis"
+msgstr "إنشاء تقرير من تحليل مكتمل"
+
+msgid "Generating with the free provider; this can take up to a minute under load."
+msgstr "جارٍ التوليد عبر المزود المجاني؛ قد يستغرق حتى دقيقة وقت الذروة."
+
+msgid "Generation"
+msgstr "التوليد"
+
+msgid "Generation credits"
+msgstr "أرصدة التوليد"
+
+msgid "Generation history"
+msgstr "سجل التوليد"
+
+msgid "Generation run"
+msgstr "تشغيل توليد"
+
+msgid "Generation studio"
+msgstr "استوديو التوليد"
+
+msgid "Generation task"
+msgstr "مهمة توليد"
+
+msgid "Generation tasks"
+msgstr "مهام التوليد"
+
+msgid "Grant or decline in Django admin &gt; Plan requests. No payment is collected."
+msgstr "امنح أو ارفض من لوحة Django الإدارية &gt; طلبات الخطط. لا يتم تحصيل أي مبلغ."
+
+msgid "Granted by admin"
+msgstr "ممنوحة من المشرف"
+
+msgid "Height"
+msgstr "الارتفاع"
+
+msgid "High-risk findings"
+msgstr "نتائج عالية الخطورة"
+
+msgid "I confirm the subject gave explicit permission..."
+msgstr "أؤكد أن الشخص منح إذنًا صريحًا..."
+
+msgid "I confirm this character is fictional and not based on a real person."
+msgstr "أؤكد أن هذه الشخصية خيالية وليست مبنية على شخص حقيقي."
+
+msgid "Image"
+msgstr "صورة"
+
+msgid "Image analyses"
+msgstr "تحليلات الصور"
+
+msgid "Image analysis"
+msgstr "تحليل الصور"
+
+msgid "Image detector: ViT-base fine-tuned for deepfake-vs-real; F1 0.9927 on its own 76k-image test split. The author warns of concept drift on newer generators."
+msgstr "كاشف الصور: نموذج ViT-base مضبوط للتفريق بين المزيف والحقيقي؛ F1 ‏0.9927 على مجموعة اختباره البالغة 76 ألف صورة. المؤلف يحذّر من انحراف المفهوم مع المولدات الأحدث."
+
+msgid "Image generation works now in the studio."
+msgstr "توليد الصور يعمل الآن في الاستوديو."
+
+msgid "Image model"
+msgstr "نموذج الصور"
+
+msgid "Inconclusive"
+msgstr "غير حاسم"
+
+msgid "Independent evaluation"
+msgstr "التقييم المستقل"
+
+msgid "Inference backend"
+msgstr "محرك الاستدلال"
+
+msgid "JPEG, PNG, WebP or BMP, up to 10 MB."
+msgstr "JPEG أو PNG أو WebP أو BMP، حتى 10 ميجابايت."
+
+msgid "Likely authentic"
+msgstr "على الأرجح أصلي"
+
+msgid "Likely fake"
+msgstr "على الأرجح مزيف"
+
+msgid "Likely real"
+msgstr "على الأرجح حقيقي"
+
+msgid "Likely synthetic / manipulated"
+msgstr "على الأرجح مولّد / معدّل"
+
+msgid "Limitations"
+msgstr "القيود"
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Login"
+msgstr "تسجيل دخول"
+
+msgid "Login failed"
+msgstr "فشل تسجيل الدخول"
+
+msgid "MP3, WAV, OGG, WebM, M4A or FLAC, up to 25 MB."
+msgstr "MP3 أو WAV أو OGG أو WebM أو M4A أو FLAC، حتى 25 ميجابايت."
+
+msgid "MP4, MOV, AVI, WebM or MKV, up to 60 MB."
+msgstr "MP4 أو MOV أو AVI أو WebM أو MKV، حتى 60 ميجابايت."
+
+msgid "Media generated"
+msgstr "وسائط مولّدة"
+
+msgid "Model"
+msgstr "النموذج"
+
+msgid "Model transparency"
+msgstr "شفافية النماذج"
+
+msgid "Monthly quota reached for this analysis type on your plan."
+msgstr "وصلت للحد الشهري لهذا النوع من التحليل في خطتك."
+
+msgid "Monthly usage"
+msgstr "الاستخدام الشهري"
+
+msgid "Multimodal"
+msgstr "متعدد الوسائط"
+
+msgid "Multimodal analysis"
+msgstr "تحليل متعدد الوسائط"
+
+msgid "Name"
+msgstr "الاسم"
+
+msgid "Name and appearance description are required."
+msgstr "الاسم ووصف المظهر مطلوبان."
+
+msgid "Negative prompt (optional)"
+msgstr "موجه سلبي (اختياري)"
+
+msgid "New character"
+msgstr "شخصية جديدة"
+
+msgid "New fictional character"
+msgstr "شخصية خيالية جديدة"
+
+msgid "New image"
+msgstr "صورة جديدة"
+
+msgid "No account yet?"
+msgstr "ليس لديك حساب؟"
+
+msgid "No analyses yet."
+msgstr "لا توجد تحليلات بعد."
+
+msgid "No characters yet."
+msgstr "لا توجد شخصيات بعد."
+
+msgid "No completed analyses yet."
+msgstr "لا توجد تحليلات مكتملة بعد."
+
+msgid "No fabricated predictions, no simulated completed tasks, no fake confidence. When a model cannot answer, you see an honest inconclusive result or a clear error. Confidence scores are model scores, not probabilities of fakery."
+msgstr "لا تنبؤات ملفّقة ولا مهام مكتملة وهمية ولا ثقة مزيفة. عندما يعجز النموذج عن الإجابة ترى نتيجة غير حاسمة صادقة أو خطأً واضحًا. درجات الثقة هي درجات النموذج وليست احتمالات التزييف."
+
+msgid "No notifications."
+msgstr "لا توجد إشعارات."
+
+msgid "No records."
+msgstr "لا توجد سجلات."
+
+msgid "No reports yet."
+msgstr "لا توجد تقارير بعد."
+
+msgid "None - free prompt"
+msgstr "بدون - موجه حر"
+
+msgid "None."
+msgstr "لا يوجد."
+
+msgid "Nothing generated yet."
+msgstr "لم يتم توليد شيء بعد."
+
+msgid "Notifications"
+msgstr "الإشعارات"
+
+msgid "Organization"
+msgstr "المؤسسة"
+
+msgid "Payments are not integrated yet. Requesting a plan records a request for an administrator; nothing is charged, ever, on this deployment."
+msgstr "المدفوعات غير مفعّلة بعد. طلب الخطة يسجّل طلبًا لدى المشرف؛ لن يتم خصم أي مبلغ إطلاقًا على هذا النشر."
+
+msgid "Pending"
+msgstr "معلق"
+
+msgid "Pending (payment not integrated)"
+msgstr "معلقة (الدفع غير مفعّل)"
+
+msgid "Pending plan requests"
+msgstr "طلبات الخطط المعلقة"
+
+msgid "Pending request"
+msgstr "طلب معلق"
+
+msgid "Plan"
+msgstr "الخطة"
+
+msgid "Plan change"
+msgstr "تغيير خطة"
+
+msgid "Plans"
+msgstr "الخطط"
+
+msgid "Preferred language"
+msgstr "اللغة المفضلة"
+
+msgid "Pro"
+msgstr "احترافي"
+
+msgid "Processing time"
+msgstr "زمن المعالجة"
+
+msgid "Professional PDF reports in English or Arabic: hashes, model versions, frame evidence, limitations and final assessment."
+msgstr "تقارير PDF احترافية بالإنجليزية أو العربية: البصمات وإصدارات النماذج وأدلة الإطارات والقيود والتقييم النهائي."
+
+msgid "Prompt"
+msgstr "الموجه"
+
+msgid "Provenance record"
+msgstr "سجل المصدر"
+
+msgid "Published model metrics (from the model cards)"
+msgstr "مقاييس النماذج المنشورة (من بطاقات النماذج)"
+
+msgid "Queued"
+msgstr "في الانتظار"
+
+msgid "Raw explanation data"
+msgstr "بيانات الشرح الخام"
+
+msgid "Reading the scores"
+msgstr "قراءة الدرجات"
+
+msgid "Real generation via the Pollinations free FLUX API. Every image is labeled AI-generated and carries a provenance record."
+msgstr "توليد حقيقي عبر واجهة Pollinations المجانية (FLUX). كل صورة موسومة بأنها مولّدة بالذكاء الاصطناعي وتحمل سجل مصدر."
+
+msgid "Real models. Honest limits."
+msgstr "نماذج حقيقية. حدود صادقة."
+
+msgid "Real threshold"
+msgstr "حد الأصالة"
+
+msgid "Real-person identity transformation is disabled on this deployment. Recording consent here keeps the safety gate real: any future real-person feature checks for a valid, unrevoked record and never runs without one."
+msgstr "تحويل هوية الأشخاص الحقيقيين معطّل على هذا النشر. تسجيل الموافقة هنا يحافظ على بوابة الأمان حقيقية: أي ميزة مستقبلية تخص أشخاصًا حقيقيين تتحقق من سجل صالح غير ملغى ولا تعمل بدونه."
+
+msgid "Receive notifications"
+msgstr "استقبال الإشعارات"
+
+msgid "Recent analyses"
+msgstr "أحدث التحليلات"
+
+msgid "Recent audit log"
+msgstr "سجل التدقيق الأخير"
+
+msgid "Recent generations"
+msgstr "أحدث المولّدات"
+
+msgid "Record consent"
+msgstr "تسجيل الموافقة"
+
+msgid "Record new consent"
+msgstr "تسجيل موافقة جديدة"
+
+msgid "Recorded"
+msgstr "مسجلة"
+
+msgid "Register"
+msgstr "تسجيل"
+
+msgid "Relationship to subject"
+msgstr "صلة القرابة بالشخص"
+
+msgid "Report generated"
+msgstr "تم إنشاء تقرير"
+
+msgid "Report quota reached for this month on your plan."
+msgstr "وصلت لحد التقارير هذا الشهر في خطتك."
+
+msgid "Reports"
+msgstr "التقارير"
+
+msgid "Reports center"
+msgstr "مركز التقارير"
+
+msgid "Request upgrade"
+msgstr "طلب ترقية"
+
+msgid "Result"
+msgstr "النتيجة"
+
+msgid "Revoked"
+msgstr "ملغاة"
+
+msgid "Running"
+msgstr "قيد التشغيل"
+
+msgid "Running real model inference. Videos analyze several frames and can take a few minutes."
+msgstr "جارٍ تشغيل استدلال نموذج حقيقي. تحليل الفيديو يفحص عدة إطارات وقد يستغرق دقائق."
+
+msgid "Save"
+msgstr "حفظ"
+
+msgid "Score"
+msgstr "الدرجة"
+
+msgid "Seed (optional)"
+msgstr "بذرة (اختياري)"
+
+msgid "Settings"
+msgstr "الإعدادات"
+
+msgid "Settings saved."
+msgstr "تم حفظ الإعدادات."
+
+msgid "Start analysis"
+msgstr "بدء التحليل"
+
+msgid "Start free"
+msgstr "ابدأ مجانًا"
+
+msgid "Status"
+msgstr "الحالة"
+
+msgid "Studio"
+msgstr "الاستوديو"
+
+msgid "Style"
+msgstr "النمط"
+
+msgid "Subject"
+msgstr "الشخص"
+
+msgid "Subject full name"
+msgstr "الاسم الكامل للشخص"
+
+msgid "Subject name and consent statement are required."
+msgstr "اسم الشخص وبيان الموافقة مطلوبان."
+
+msgid "Subscription plans"
+msgstr "خطط الاشتراك"
+
+msgid "Suspicious frames"
+msgstr "إطارات مشبوهة"
+
+msgid "Synthetic score"
+msgstr "درجة الاصطناعية"
+
+msgid "Synthetic speech detection with a fine-tuned wav2vec2 model on 16 kHz mono audio."
+msgstr "كشف الكلام الاصطناعي بنموذج wav2vec2 مضبوط على صوت أحادي 16 كيلوهرتز."
+
+msgid "Task"
+msgstr "المهمة"
+
+msgid "Team accounts"
+msgstr "حسابات فرق"
+
+msgid "Technical notes"
+msgstr "ملاحظات فنية"
+
+msgid "Text to image"
+msgstr "نص إلى صورة"
+
+msgid "Text to video (unavailable)"
+msgstr "نص إلى فيديو (غير متاح)"
+
+msgid "Text-to-image and fictional character scenes. Every output is labeled AI-generated and carries a provenance record. Real-person transformations require recorded consent."
+msgstr "تحويل النص إلى صورة ومشاهد شخصيات خيالية. كل ناتج موسوم بأنه مولّد بالذكاء الاصطناعي ويحمل سجل مصدر. تحويلات الأشخاص الحقيقيين تتطلب موافقة مسجلة."
+
+msgid "The repository ships scripts/evaluate.py, which computes precision, recall, F1, ROC-AUC, confusion matrix, FPR and FNR on any labeled folder you provide (e.g. samples from FaceForensics++, Celeb-DF or DFDC, subject to their licenses). Datasets are not bundled."
+msgstr "يحتوي المستودع على scripts/evaluate.py الذي يحسب الدقة والاستدعاء وF1 وROC-AUC ومصفوفة الالتباس وFPR وFNR على أي مجلد موسوم توفّره (مثل عينات من FaceForensics++ أو Celeb-DF أو DFDC وفقًا لتراخيصها). لا يتم تضمين مجموعات البيانات."
+
+msgid "There is no free, real text-to-video or image-to-video model that this deployment can run or call. Instead of simulating completed video tasks, DEEPGUARD AI says so plainly."
+msgstr "لا يوجد نموذج مجاني حقيقي لتحويل النص إلى فيديو أو الصورة إلى فيديو يمكن لهذا النشر تشغيله أو استدعاؤه. وبدلًا من محاكاة مهام فيديو مكتملة، توضح DEEPGUARD AI ذلك بصراحة."
+
+msgid "This email is already registered."
+msgstr "هذا البريد مسجل بالفعل."
+
+msgid "This month's usage"
+msgstr "استخدام هذا الشهر"
+
+msgid "Type"
+msgstr "النوع"
+
+msgid "Unavailable on this deployment"
+msgstr "غير متاح على هذا النشر"
+
+msgid "Unknown plan."
+msgstr "خطة غير معروفة."
+
+msgid "Upload"
+msgstr "رفع"
+
+msgid "Upload media for real model analysis. If the evidence is unclear you get an inconclusive verdict, never a guess."
+msgstr "ارفع الوسائط لتحليلها بنموذج حقيقي. إذا لم يكن الدليل واضحًا ستحصل على حكم غير حاسم، وليس تخمينًا أبدًا."
+
+msgid "Users"
+msgstr "المستخدمون"
+
+msgid "Verdict"
+msgstr "الحكم"
+
+msgid "Verdict distribution"
+msgstr "توزيع الأحكام"
+
+msgid "Video"
+msgstr "فيديو"
+
+msgid "Video analyses"
+msgstr "تحليلات الفيديو"
+
+msgid "Video analysis"
+msgstr "تحليل الفيديو"
+
+msgid "Video generation can be enabled later with a paid generation API or a GPU server running an open video model."
+msgstr "يمكن تفعيل توليد الفيديو لاحقًا عبر واجهة توليد مدفوعة أو خادم GPU يشغّل نموذج فيديو مفتوحًا."
+
+msgid "Video generation: not available here"
+msgstr "توليد الفيديو: غير متاح هنا"
+
+msgid "Video studio"
+msgstr "استوديو الفيديو"
+
+msgid "Welcome to DEEPGUARD AI. Your account is ready."
+msgstr "مرحبًا بك في DEEPGUARD AI. حسابك جاهز."
+
+msgid "What analyzes your files"
+msgstr "ما الذي يحلل ملفاتك"
+
+msgid "What we will never do"
+msgstr "ما لن نفعله أبدًا"
+
+msgid "Width"
+msgstr "العرض"
+
+msgid "Write a prompt first."
+msgstr "اكتب موجهًا أولًا."
+
+msgid "You already have a pending request for this plan."
+msgstr "لديك طلب معلق لهذه الخطة بالفعل."
+
+msgid "You are out of generation credits for this month on your plan."
+msgstr "نفدت أرصدة التوليد لهذا الشهر في خطتك."
+
+msgid "Young explorer with silver hair, green eyes, blue jacket, freckles"
+msgstr "مستكشف شاب بشعر فضي وعينين خضراوين وسترة زرقاء ونمش"
+
+msgid "Your forensic reports"
+msgstr "تقاريرك الجنائية"
+
+msgid "Your records"
+msgstr "سجلاتك"
+
+msgid "self / legal guardian / authorized representative"
+msgstr "نفسي / ولي أمر / ممثل مفوض"
+
+msgid "since"
+msgstr "منذ"

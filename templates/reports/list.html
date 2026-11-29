@@ -1,0 +1,29 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% trans "Reports center" %} - DEEPGUARD AI{% endblock %}
+{% block content %}
+<h2 class="mb-4">{% trans "Reports center" %}</h2>
+<div class="row g-4">
+<div class="col-lg-6"><div class="dg-card">
+  <h5>{% trans "Your forensic reports" %}</h5>
+  <div class="list-group list-group-flush">
+    {% for r in reports %}
+    <a class="list-group-item d-flex justify-content-between" href="{% url 'reports:download' r.pk %}">
+      <span><i class="bi bi-file-earmark-pdf text-danger"></i> {% trans "Task" %} #{{ r.task_id }} ({{ r.language }})</span>
+      <span class="dg-muted small">{{ r.created_at|date:"Y-m-d H:i" }}</span>
+    </a>
+    {% empty %}<div class="dg-muted p-2">{% trans "No reports yet." %}</div>{% endfor %}
+  </div>
+</div></div>
+<div class="col-lg-6"><div class="dg-card">
+  <h5>{% trans "Generate from a completed analysis" %}</h5>
+  <div class="list-group list-group-flush" style="max-height:400px;overflow:auto">
+    {% for t in completed_tasks %}
+    <a class="list-group-item d-flex justify-content-between" href="{% url 'reports:generate' t.pk %}">
+      <span>#{{ t.pk }} {{ t.media.original_name|truncatechars:28 }}</span>
+      <span class="dg-muted small">{{ t.get_kind_display }}</span>
+    </a>
+    {% empty %}<div class="dg-muted p-2">{% trans "No completed analyses yet." %}</div>{% endfor %}
+  </div>
+</div></div>
+</div>
+{% endblock %}
