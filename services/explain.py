@@ -45,6 +45,9 @@ def occlusion_heatmap(image_bytes: bytes, grid: int = 5) -> tuple[bytes, list[li
 
 
 def cv2_apply(norm_grid: np.ndarray, img_cv: np.ndarray) -> np.ndarray:
+    if not media.CV2_AVAILABLE:
+        # No OpenCV: return the original frame untouched rather than fake a heatmap.
+        return img_cv
     import cv2
     heat = cv2.resize(norm_grid, (img_cv.shape[1], img_cv.shape[0]), interpolation=cv2.INTER_CUBIC)
     heat = (heat * 255).astype(np.uint8)

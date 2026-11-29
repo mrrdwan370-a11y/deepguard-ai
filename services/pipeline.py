@@ -196,9 +196,11 @@ def _run_audio(task: DetectionTask, from_video: bool) -> None:
 
 
 def _shrink(img_cv, max_edge: int):
-    import cv2
     h, w = img_cv.shape[:2]
     scale = min(1.0, max_edge / max(h, w))
     if scale < 1.0:
-        img_cv = cv2.resize(img_cv, (int(w * scale), int(h * scale)))
+        from PIL import Image
+        im = Image.fromarray(img_cv[:, :, ::-1]).resize((int(w * scale), int(h * scale)), Image.BILINEAR)
+        import numpy as np
+        img_cv = np.asarray(im, dtype="uint8")[:, :, ::-1]
     return img_cv

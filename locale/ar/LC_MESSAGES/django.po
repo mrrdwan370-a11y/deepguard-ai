@@ -928,3 +928,6 @@ msgstr "غير مثبّت"
 
 msgid "Audio analysis is unavailable on this deployment."
 msgstr "تحليل الصوت غير متاح في هذا النشر."
+
+msgid "Video analysis is unavailable on this deployment."
+msgstr "تحليل الفيديو غير متاح في هذا النشر."

@@ -85,6 +85,7 @@
     <span>
       <a href="{% url 'core:model_info' %}" class="link-secondary">{% trans "Which models run here?" %}</a>
       {% if not engine.audio_ready %}&middot; {% trans "Audio analysis is unavailable on this deployment." %}{% endif %}
+      {% if not engine.video_ready %}&middot; {% trans "Video analysis is unavailable on this deployment." %}{% endif %}
     </span>
   </div>
 </footer>

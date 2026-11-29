@@ -331,8 +331,14 @@ def backend_status() -> dict:
         }.get(backend, backend),
         "image_ready": False,
         "audio_ready": False,
+        "video_ready": False,
         "note": "",
     }
+    try:
+        from services import media as _media
+        out["video_ready"] = bool(_media.CV2_AVAILABLE)
+    except Exception:
+        out["video_ready"] = False
     if backend == "onnx_local":
         d = Path(settings.ONNX_MODELS_DIR)
         out["image_ready"] = (d / OnnxLocalBackend.IMAGE_ONNX).exists()

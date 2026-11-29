@@ -6,10 +6,16 @@ import io
 import subprocess
 from dataclasses import dataclass
 
-import cv2
 import numpy as np
 from django.conf import settings
 from PIL import Image, ExifTags
+
+try:  # OpenCV is optional: free hosts cannot spare ~130 MB for it.
+    import cv2
+    CV2_AVAILABLE = True
+except Exception:  # pragma: no cover - depends on the install
+    cv2 = None
+    CV2_AVAILABLE = False
 
 Image.MAX_IMAGE_PIXELS = 40_000_000  # decompression-bomb guard
 
@@ -63,6 +69,8 @@ _face_cascade = None
 def detect_faces(image_bgr: np.ndarray) -> list[tuple[int, int, int, int]]:
     """OpenCV Haar cascade face detection. Returns [(x, y, w, h)]."""
     global _face_cascade
+    if not CV2_AVAILABLE:
+        return []
     if _face_cascade is None:
         _face_cascade = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
     gray = cv2.cvtColor(image_bgr, cv2.COLOR_BGR2GRAY)
@@ -71,18 +79,30 @@ def detect_faces(image_bgr: np.ndarray) -> list[tuple[int, int, int, int]]:
 
 
 def bytes_to_cv(image_bytes: bytes) -> np.ndarray:
-    arr = np.frombuffer(image_bytes, dtype=np.uint8)
-    img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    if img is None:
-        raise ValidationError("could not decode image")
-    return img
+    """Decode to BGR uint8. Uses OpenCV when present, Pillow otherwise."""
+    if CV2_AVAILABLE:
+        arr = np.frombuffer(image_bytes, dtype=np.uint8)
+        img = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+        if img is None:
+            raise ValidationError("could not decode image")
+        return img
+    try:
+        with Image.open(io.BytesIO(image_bytes)) as im:
+            rgb = np.asarray(im.convert("RGB"), dtype=np.uint8)
+    except Exception as exc:
+        raise ValidationError("could not decode image") from exc
+    return rgb[:, :, ::-1].copy()
 
 
 def cv_to_jpeg_bytes(image_bgr: np.ndarray, quality: int = 88) -> bytes:
-    ok, buf = cv2.imencode(".jpg", image_bgr, [cv2.IMWRITE_JPEG_QUALITY, quality])
-    if not ok:
-        raise ValidationError("could not encode jpeg")
-    return buf.tobytes()
+    if CV2_AVAILABLE:
+        ok, buf = cv2.imencode(".jpg", image_bgr, [cv2.IMWRITE_JPEG_QUALITY, quality])
+        if not ok:
+            raise ValidationError("could not encode jpeg")
+        return buf.tobytes()
+    buf = io.BytesIO()
+    Image.fromarray(image_bgr[:, :, ::-1]).save(buf, format="JPEG", quality=quality)
+    return buf.getvalue()
 
 
 @dataclass
@@ -94,6 +114,10 @@ class FrameSample:
 
 def sample_video_frames(video_path: str, max_frames: int) -> tuple[list[FrameSample], dict]:
     """Evenly sample up to max_frames frames. Returns (frames, video_info)."""
+    if not CV2_AVAILABLE:
+        raise ValidationError(
+            "video analysis needs OpenCV, which is not installed on this deployment"
+        )
     cap = cv2.VideoCapture(video_path)
     if not cap.isOpened():
         raise ValidationError("could not open video file")
@@ -168,6 +192,8 @@ def audio_duration_seconds(wav_bytes: bytes) -> float:
 
 def overlay_boxes(image_bgr: np.ndarray, boxes: list[tuple[int, int, int, int]]) -> np.ndarray:
     out = image_bgr.copy()
+    if not CV2_AVAILABLE:
+        return out
     for (x, y, w, h) in boxes:
         cv2.rectangle(out, (x, y), (x + w, y + h), (0, 200, 255), 2)
     return out
