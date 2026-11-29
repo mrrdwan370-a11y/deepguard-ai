@@ -19,7 +19,7 @@ const taskId = {{ task.pk }};
 const resultUrl = "{% url 'detection:result' task.pk %}";
 async function poll() {
   try {
-    const r = await fetch(`task/json/`);
+    const r = await fetch("{% url 'detection:status_json' task.pk %}");
     const data = await r.json();
     if (data.status === 'completed') { window.location = resultUrl; return; }
     if (data.status === 'failed') {

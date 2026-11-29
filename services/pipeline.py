@@ -17,8 +17,8 @@ from services import inference, media
 logger = logging.getLogger(__name__)
 
 MODEL_LIMITATIONS = [
-    "The image detector (dima806/deepfake_vs_real_image_detection) was trained on data collected around 2023; newer generators may evade it (the model card warns of concept drift).",
-    "The audio detector (MelodyMachine/Deepfake-audio-detection-V2) reached 99.7% accuracy on its own evaluation set, which does not guarantee accuracy on unseen real-world audio.",
+    "The image detector (Organika/sdxl-detector) separates SDXL/Flux-style generated images from real photographs; a newer generator family, heavy re-compression or upscaling can still fool it.",
+    "The audio detector (mo-thecreator/Deepfake-audio-detection) flagged most of our synthetic test clips and passed real speech, but one modern neural voice was scored as real; unseen voices can be missed.",
     "A confidence score is the model's synthetic-class score, not the probability that the content is fake.",
     "Temporal inconsistency for video is a heuristic over per-frame scores, not a dedicated temporal model.",
     "No single automated result is proof of authenticity or manipulation; treat inconclusive or borderline results as needing human review.",

@@ -2,8 +2,8 @@
 """Download the quantized ONNX detection models into models_onnx/.
 
 The weights are the real published checkpoints
-(dima806/deepfake_vs_real_image_detection and
-MelodyMachine/Deepfake-audio-detection-V2), exported to ONNX and int8
+(Organika/sdxl-detector and
+mo-thecreator/Deepfake-audio-detection), exported to ONNX and int8
 quantized. They are hosted on the Hugging Face hub so this repository stays
 small.
 
