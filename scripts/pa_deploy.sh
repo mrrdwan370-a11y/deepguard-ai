@@ -7,7 +7,8 @@ PY=python3.10
 [ -d .venv ] || "$PY" -m venv .venv
 ./.venv/bin/pip install --upgrade pip -q
 ./.venv/bin/pip install -r requirements-deploy.txt
-./.venv/bin/python scripts/download_models.py --image
+mkdir -p models_onnx; cp -n model_configs/*.json models_onnx/ 2>/dev/null || true
+[ -f models_onnx/image_int8.onnx ] || ./.venv/bin/python scripts/download_models.py --image
 if [ ! -f .env ]; then
   SECRET=$(./.venv/bin/python -c "import secrets;print(secrets.token_urlsafe(50))")
   cat > .env <<EOF
